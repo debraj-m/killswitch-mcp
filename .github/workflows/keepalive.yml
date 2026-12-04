@@ -1,0 +1,17 @@
+name: keepalive
+# Pings the hosted MCP server every 10 minutes so Cohostly never leaves it asleep (idle timeout is 1h).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health
+        run: curl -fsS --retry 3 --max-time 30 https://killswitch-mcp-i8ulx.cohostly.run/health
+      - name: MCP tools/list
+        run: |
+          curl -fsS --retry 3 --max-time 30 https://killswitch-mcp-i8ulx.cohostly.run/mcp \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | head -c 200

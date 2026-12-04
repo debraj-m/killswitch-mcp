@@ -1,0 +1,7 @@
+{
+  "manifest_version": 2,
+  "name": "killswitch-mcp",
+  "lifetime": { "idle_timeout": "1h", "pause_mode": "memory" },
+  "compute": { "memory": 512 },
+  "health": { "path": "/health", "timeout_ms": 15000 }
+}

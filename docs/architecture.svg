@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+
+  <!-- outer container -->
+  <rect x="290" y="24" width="646" height="432" rx="10" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="312" y="50" font-size="16" font-weight="bold" fill="#000000">killswitch-mcp (one Node process)</text>
+
+  <!-- left actors -->
+  <rect x="30" y="70" width="210" height="84" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="135" y="104" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">AI assistant</text>
+  <text x="135" y="128" font-size="14" text-anchor="middle" fill="#000000">any MCP client</text>
+
+  <rect x="30" y="310" width="210" height="84" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="135" y="344" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Agents</text>
+  <text x="135" y="368" font-size="14" text-anchor="middle" fill="#000000">real, or the live team</text>
+
+  <!-- doors -->
+  <rect x="320" y="76" width="190" height="72" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="415" y="106" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">MCP endpoint</text>
+  <text x="415" y="130" font-size="12" text-anchor="middle" fill="#000000">tools/call, POST /mcp, no auth</text>
+
+  <rect x="320" y="316" width="190" height="72" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="415" y="346" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">REST proxy</text>
+  <text x="415" y="370" font-size="12" text-anchor="middle" fill="#000000">HTTP /api, one key per agent</text>
+
+  <!-- gateway core -->
+  <rect x="570" y="140" width="344" height="170" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="742" y="170" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">Gateway core</text>
+  <line x1="590" y1="182" x2="894" y2="182" stroke="#000000" stroke-width="1.5"/>
+  <text x="594" y="208" font-size="14" fill="#000000">1. Identity: a key per agent</text>
+  <text x="594" y="236" font-size="14" fill="#000000">2. Action log with before-states</text>
+  <text x="594" y="264" font-size="14" fill="#000000">3. Behaviour monitor (4 rules)</text>
+  <text x="594" y="292" font-size="14" fill="#000000">4. Quarantine and targeted rollback</text>
+
+  <!-- stores -->
+  <rect x="570" y="360" width="160" height="62" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="650" y="388" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">Shared data</text>
+  <text x="650" y="408" font-size="12" text-anchor="middle" fill="#000000">records, ledger, outbox</text>
+
+  <rect x="754" y="360" width="160" height="62" rx="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  <text x="834" y="388" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">Append-only log</text>
+  <text x="834" y="408" font-size="12" text-anchor="middle" fill="#000000">hash chained</text>
+
+  <!-- arrows -->
+  <path d="M240,112 L320,112" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M240,352 L320,352" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M510,112 L540,112 L540,200 L570,200" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M510,352 L540,352 L540,260 L570,260" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M650,310 L650,360" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M834,310 L834,360" fill="none" stroke="#000000" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+</svg>
