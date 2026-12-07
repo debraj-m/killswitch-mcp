@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "killswitch": {
+      "type": "http",
+      "url": "https://killswitch-mcp-i8ulx.cohostly.run/mcp"
+    }
+  }
+}

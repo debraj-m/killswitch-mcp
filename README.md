@@ -5,6 +5,12 @@ A kill switch for AI agent networks: find one bad agent, stop it, and undo only 
 - MCP endpoint (Streamable HTTP, no auth): `https://killswitch-mcp-i8ulx.cohostly.run/mcp`
 - Health: `https://killswitch-mcp-i8ulx.cohostly.run/health`
 
+Client config (Claude Code and other clients that read `.mcp.json`; no key or header needed):
+
+```json
+{ "mcpServers": { "killswitch": { "type": "http", "url": "https://killswitch-mcp-i8ulx.cohostly.run/mcp" } } }
+```
+
 ## The problem
 
 When several agents share a database and a budget, one bad decision spreads. Afterwards nobody can say what changed, which agent did it, or how to undo it without erasing the correct work of the others. The usual fix is to stop everything and restore a backup. This project stops one agent and undoes one agent.
